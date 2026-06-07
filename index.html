@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>King Bob Login Form</title>
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Google Fonts for a chunky comic look and clean Khmer text -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Kantumruy+Pro:wght@400;600&family=Jua&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- Reset & Theme Variables --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            /* 'Jua' gives it that thick, playful animated movie title feel */
+            font-family: 'Jua', 'Kantumruy Pro', sans-serif;
+        }
+
+        body {
+            /* Minion Goggle Grey & Denim Blue background background */
+            background: linear-gradient(135deg, #e2e8f0 0%, #2b5c8f 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        /* --- King Bob Card --- */
+        form {
+            background-color: #ffcc00; /* Pure Minion Yellow */
+            width: 100%;
+            max-width: 400px;
+            border-radius: 28px; 
+            box-shadow: 0 16px 0px #d4aa00, 0 20px 30px rgba(0, 0, 0, 0.3); 
+            padding: 40px 30px;
+            border: 6px solid #333333; /* Thick comic-style outlines */
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Royal Red Velvet Accent Strip at the top */
+        form::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 12px;
+            background-color: #b30000; /* King Robe Velvet Red */
+        }
+
+        fieldset {
+            border: none;
+            display: flex;
+            flex-direction: column;
+        }
+
+        legend {
+            font-size: 1.6rem;
+            font-weight: 600;
+            color: #333333;
+            margin-bottom: 30px;
+            text-align: center;
+            width: 100%;
+            text-shadow: 1px 1px 0px #fff;
+        }
+
+        /* --- Input Fields & Bob's Eyes --- */
+        label {
+            font-size: 1rem;
+            color: #222222;
+            margin-bottom: 6px;
+            padding-left: 2px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        input {
+            width: 100%;
+            padding: 14px 18px;
+            margin-bottom: 22px;
+            background-color: #ffffff;
+            border: 3px solid #333333;
+            border-radius: 40px; /* Fully capsule-shaped like a minion! */
+            font-size: 1rem;
+            color: #333333;
+            transition: all 0.2s ease;
+            outline: none;
+        }
+
+        /* Bob has heterochromia! 
+           The Email box glows GREEN for his left eye, 
+           The Password box glows BROWN for his right eye. */
+        #email:focus {
+            border-color: #73a942; /* Green Eye */
+            box-shadow: 0 0 0 5px rgba(115, 169, 66, 0.4);
+        }
+
+        #password:focus {
+            border-color: #8b5a2b; /* Brown Eye */
+            box-shadow: 0 0 0 5px rgba(139, 90, 43, 0.4);
+        }
+
+        input::placeholder {
+            color: #999999;
+        }
+
+        /* --- Social Login Section --- */
+        .social-label {
+            justify-content: center;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .social-icons a {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background-color: #ffffff;
+            border: 3px solid #333333;
+            text-decoration: none;
+            font-size: 1.4rem;
+            color: #333333;
+            transition: transform 0.2s ease, background-color 0.2s;
+        }
+
+        .social-icons a:hover {
+            transform: scale(1.1) rotate(-8deg);
+            background-color: #e2e8f0;
+        }
+
+        /* --- The Denim Overalls Button --- */
+        button[type="submit"] {
+            background-color: #2b5c8f; /* Minion Denim Blue */
+            color: #ffffff;
+            border: 3px solid #333333;
+            padding: 16px;
+            border-radius: 40px;
+            font-size: 1.2rem;
+            cursor: pointer;
+            box-shadow: 0 5px 0 #183b61;
+            transition: all 0.1s ease;
+            width: 100%;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #3a75b2;
+        }
+
+        button[type="submit"]:active {
+            box-shadow: 0 1px 0 #183b61;
+            transform: translateY(4px);
+        }
+
+        /* --- Help Link --- */
+        .help-link {
+            text-align: center;
+            color: #2b5c8f;
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: bold;
+            transition: color 0.2s ease;
+        }
+
+        .help-link:hover {
+            color: #b30000; /* Turns Royal Red on hover */
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+
+    <form>
+        <fieldset>
+            <!-- Added a crown emoji for King Bob! -->
+            <legend>👑 សូមស្វាគមន៍មកកាន់ប្រព័ន្ធ</legend>
+            
+            <label for="email">👁️ អ៊ីម៉ែលអ្នកប្រើប្រាស់</label>
+            <input
+                type="email"
+                name="email"
+                id="email"
+                placeholder="e.g kingbob@gmail.com"
+                required
+            />
+
+            <label for="password">🔒 លេខសម្ងាត់អ្នកប្រើប្រាស់</label>
+            <input
+                type="password" 
+                name="password"
+                id="password"
+                placeholder="atleast 8 to 12 character"
+                required
+            />
+
+            <label class="social-label"> បន្តជាមួយ </label>
+            <div class="social-icons">
+                <a href="#" class="fb" title="Facebook"><i class="fa-brands fa-facebook"></i></a>
+                <a href="#" class="google" title="Google"><i class="fa-brands fa-google"></i></a>
+                <a href="#" class="apple" title="Apple"><i class="fa-brands fa-apple"></i></a>
+            </div>
+
+            <button type="submit">ចូលគណនី (POOPAYE!)</button>
+            
+            <a href="#" class="help-link">ត្រូវការជំនួយ?</a>
+        </fieldset>
+    </form>
+
+</body>
+</html>
